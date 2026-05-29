@@ -16,7 +16,7 @@ export default function PostDetail({ post, onBack }) {
     ? date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
     : ''
 
-  useEffect(() => {
+ useEffect(() => {
     if (!hasTrackedOnce(`blog-view-${post.id}`)) {
       trackInsight('blog_view', post.slug || post.id, post.title)
     }
@@ -95,13 +95,13 @@ export default function PostDetail({ post, onBack }) {
           <h1 className="font-display font-extrabold text-3xl md:text-4xl leading-tight mb-3" style={{ color: 'var(--text-primary)' }}>
             {post.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-3">
+         <div className="flex flex-wrap items-center gap-3">
             <p className="font-body text-sm" style={{ color: 'var(--text-muted)' }}>{dateStr}</p>
             <button onClick={likePost} className={`like-button ${liked ? 'like-button-active' : ''}`}>
               {liked ? 'Liked' : 'Like'} · {likeCount}
             </button>
           </div>
-        </header>
+          </header>
 
         <div className="prose-ambuj font-body leading-relaxed space-y-4" style={{ color: 'var(--text-secondary)' }}>
           <ReactMarkdown
@@ -143,6 +143,7 @@ export default function PostDetail({ post, onBack }) {
         </div>
       </article>
 
+      
       <section className="mt-14">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>

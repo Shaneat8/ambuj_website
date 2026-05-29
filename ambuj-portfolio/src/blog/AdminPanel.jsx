@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   collection,
   collectionGroup,
@@ -86,7 +86,8 @@ function LoginForm() {
             {loading ? 'Checking...' : 'Enter admin'}
           </button>
         </form>
-        <button
+
+                <button
           type="button"
           onClick={handlePasswordReset}
           disabled={resetting}
@@ -94,6 +95,8 @@ function LoginForm() {
         >
           {resetting ? 'Sending reset link...' : 'Forgot password? Send reset link'}
         </button>
+
+
         <p className="text-xs font-body" style={{ color: 'var(--text-muted)' }}>
           Client checks are a convenience layer. Firestore rules should enforce the same admin email.
         </p>
@@ -147,6 +150,9 @@ export default function AdminPanel() {
   const [comments, setComments] = useState([])
   const [insights, setInsights] = useState([])
   const [loading, setLoading] = useState(false)
+
+  if (!user) return <LoginForm />
+  if (!isAdminUser(user)) return <AccessDenied email={user.email} onLogout={logout} />
 
   const publish = async () => {
     if (!title.trim() || !body.trim()) {
@@ -241,13 +247,6 @@ export default function AdminPanel() {
     acc[item.type] = (acc[item.type] || 0) + (item.count || 0)
     return acc
   }, {})
-
-  useEffect(() => {
-    if (isAdminUser(user)) loadInsights()
-  }, [user])
-
-  if (!user) return <LoginForm />
-  if (!isAdminUser(user)) return <AccessDenied email={user.email} onLogout={logout} />
 
   return (
     <main className="page-wrapper pb-20 admin-page">

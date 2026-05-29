@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { trackInsight } from '../lib/insights'
-
 export default function UPITool() {
   const [form, setForm] = useState({ id: '', name: '', amount: '', note: '' })
 

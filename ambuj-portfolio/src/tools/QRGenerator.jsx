@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { QRCodeCanvas } from 'qrcode.react'
 import toast from 'react-hot-toast'
 import { trackInsight } from '../lib/insights'
-
 export default function QRGenerator() {
   const [mode, setMode] = useState('link')
   const [url, setUrl] = useState('')
@@ -42,7 +41,7 @@ export default function QRGenerator() {
           <button
             key={id}
             onClick={() => setMode(id)}
-            onMouseDown={() => trackInsight('tool_action', `qr-mode-${id}`, `QR mode ${label}`)}
+             onMouseDown={() => trackInsight('tool_action', `qr-mode-${id}`, `QR mode ${label}`)}
             className={`segment ${mode === id ? 'segment-active' : ''}`}
           >
             {label}

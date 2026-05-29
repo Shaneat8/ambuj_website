@@ -521,7 +521,7 @@
     color: #ef4444;
   }
 
-  .admin-text-button {
+   .admin-text-button {
     @apply w-full text-center text-sm font-display font-semibold transition-colors;
     color: var(--text-secondary);
   }

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import QRGenerator from '../tools/QRGenerator'
 import UPITool from '../tools/UPITool'
 import { trackInsight } from '../lib/insights'
-
 const tools = [
   {
     id: 'qr',
@@ -23,7 +22,6 @@ const tools = [
 export default function Tools() {
   const [active, setActive] = useState(tools[0].id)
   const current = tools.find(tool => tool.id === active) ?? tools[0]
-
   const selectTool = (tool) => {
     setActive(tool.id)
     trackInsight('tool_open', tool.id, tool.label)
@@ -45,8 +43,9 @@ export default function Tools() {
             {tools.map(tool => (
               <button
                 key={tool.id}
-                onClick={() => selectTool(tool)}
+
                 className={`tool-tab ${active === tool.id ? 'tool-tab-active' : ''}`}
+                onClick={() => selectTool(tool)}
               >
                 <span className="tool-badge">{tool.badge}</span>
                 <span>
