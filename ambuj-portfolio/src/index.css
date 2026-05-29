@@ -1,0 +1,595 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --bg: #08090d;
+  --bg-secondary: #10131a;
+  --card: #141821;
+  --card-hover: #191f2b;
+  --border: #263041;
+  --border-hover: #ff6a1a;
+  --text-primary: #f5f7fb;
+  --text-secondary: #aab3c2;
+  --text-muted: #697386;
+  --accent: #ff6a1a;
+  --accent-glow: rgba(255, 106, 26, 0.16);
+  --accent-glow-strong: rgba(255, 106, 26, 0.3);
+  --yellow: #f5c542;
+  --green: #38d98a;
+  --blue: #4b9fff;
+  --pink: #ff5fa0;
+  --purple: #9b5dff;
+  --shadow-card: 0 16px 45px rgba(0, 0, 0, 0.24);
+  --scrollbar: #ff6a1a;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-secondary: #eef2f7;
+  --card: #ffffff;
+  --card-hover: #f5f8fc;
+  --border: #dbe3ef;
+  --border-hover: #f05a12;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #8a94a6;
+  --accent: #f05a12;
+  --accent-glow: rgba(240, 90, 18, 0.12);
+  --accent-glow-strong: rgba(240, 90, 18, 0.22);
+  --yellow: #b77905;
+  --green: #158554;
+  --blue: #2563eb;
+  --pink: #db2777;
+  --purple: #7c3aed;
+  --shadow-card: 0 14px 35px rgba(15, 23, 42, 0.08);
+  --scrollbar: #f05a12;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background:
+      linear-gradient(135deg, rgba(255, 106, 26, 0.08), transparent 34rem),
+      linear-gradient(315deg, rgba(75, 159, 255, 0.08), transparent 30rem),
+      var(--bg);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 999px; }
+  ::selection { background: var(--accent); color: #ffffff; }
+}
+
+@layer components {
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 128px;
+  }
+
+  .page-wrapper {
+    @apply min-h-screen pt-20 px-4 md:px-8 max-w-5xl mx-auto;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold tracking-tight mb-2;
+    color: var(--text-primary);
+  }
+
+  .subsection-title {
+    @apply font-display font-bold text-2xl mb-6;
+    color: var(--text-primary);
+  }
+
+  .eyebrow {
+    @apply text-brand-orange font-display font-bold text-sm tracking-widest uppercase mb-3;
+  }
+
+  .card {
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    @apply p-6;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.18s ease;
+  }
+
+  .card:hover {
+    background: var(--card-hover);
+    border-color: var(--border-hover);
+    box-shadow: 0 0 32px var(--accent-glow), var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .tag {
+    @apply text-xs font-body font-medium px-3 py-1;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-primary,
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-display font-bold px-6 py-3;
+    min-height: 48px;
+    border-radius: 8px;
+    transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 12px 30px var(--accent-glow);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px var(--accent-glow-strong);
+  }
+
+  .btn-primary:active,
+  .btn-outline:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--card) 58%, transparent);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--yellow) 48%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 font-body text-sm;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .field-label {
+    @apply block text-xs font-display font-semibold mb-1.5 uppercase tracking-wider;
+    color: var(--text-muted);
+  }
+
+  .navbar-bg {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-link {
+    @apply px-4 py-2 font-body text-sm font-medium transition-all duration-200;
+    border-radius: 8px;
+    color: var(--text-secondary);
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+    background: var(--card);
+  }
+
+  .nav-link-active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .nav-link-active:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .theme-toggle {
+    @apply relative w-10 h-10 flex items-center justify-center;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .hero-shell {
+    position: relative;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-body w-fit;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full bg-brand-green;
+    box-shadow: 0 0 0 6px rgba(56, 217, 138, 0.12);
+  }
+
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .hero-art-panel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(255, 106, 26, 0.12), transparent 42%),
+      linear-gradient(315deg, rgba(75, 159, 255, 0.12), transparent 48%),
+      var(--card);
+    overflow: hidden;
+  }
+
+  .hero-art {
+    width: min(72%, 360px);
+    height: auto;
+    filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.26));
+    animation: float 4.5s ease-in-out infinite;
+  }
+
+  .signal-card {
+    position: absolute;
+    width: min(230px, calc(100% - 2rem));
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg) 74%, transparent);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  .signal-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .signal-card strong {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--text-primary);
+    font-family: 'Syne', sans-serif;
+  }
+
+  .signal-card.top {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .signal-card.bottom {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .metric-card {
+    @apply px-5 py-4;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--card) 75%, transparent);
+  }
+
+  .marquee-strip {
+    border-block: 1px solid var(--border);
+    overflow: hidden;
+    padding-block: 0.85rem;
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: marquee 24s linear infinite;
+  }
+
+  .marquee-item {
+    @apply font-display font-bold text-sm tracking-widest uppercase;
+    display: inline-flex;
+    gap: 1.5rem;
+    color: var(--text-muted);
+  }
+
+  .segmented-control {
+    @apply inline-flex gap-1 p-1;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .segment {
+    @apply px-4 py-2 font-display font-semibold text-sm;
+    border-radius: 6px;
+    color: var(--text-secondary);
+  }
+
+  .segment-active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .tool-tab {
+    @apply w-full text-left px-4 py-3 border transition-all duration-200 flex items-center gap-3;
+    border-radius: 8px;
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-secondary);
+  }
+
+  .tool-tab:hover,
+  .tool-tab-active {
+    background: var(--card);
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .tool-badge {
+    @apply inline-flex items-center justify-center text-xs font-display font-bold shrink-0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px;
+    background: var(--accent-glow);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .output-box {
+    @apply text-xs font-mono break-all p-3;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .color-picker {
+    @apply flex items-center gap-2 text-sm font-body;
+    color: var(--text-secondary);
+  }
+
+  .color-picker input {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .qr-preview {
+    @apply p-4 flex items-center justify-center;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .like-button {
+    @apply inline-flex items-center gap-1 px-3 py-1.5 text-xs font-display font-bold;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    background: var(--card);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .like-button:hover,
+  .like-button-active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  .comment-card {
+    @apply flex gap-3 p-4;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .project-intro {
+    @apply grid lg:grid-cols-[1fr_0.95fr] gap-6 items-end;
+  }
+
+  .project-note {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5;
+    border-radius: 8px;
+    border: 1px dashed var(--border);
+    background: color-mix(in srgb, var(--card) 74%, transparent);
+  }
+
+  .admin-page {
+    max-width: 72rem;
+  }
+
+  .admin-login {
+    @apply w-full max-w-md p-7 space-y-5;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, var(--accent-glow), transparent 44%),
+      var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .admin-tabs {
+    @apply flex gap-1 p-1 overflow-x-auto;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .insight-tile {
+    @apply p-5;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .admin-row {
+    @apply flex justify-between gap-4 p-4;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+  }
+
+  .admin-danger {
+    @apply shrink-0 text-sm font-body transition-colors;
+    color: var(--text-muted);
+  }
+
+  .admin-danger:hover {
+    color: #ef4444;
+  }
+
+  .admin-text-button {
+    @apply w-full text-center text-sm font-display font-semibold transition-colors;
+    color: var(--text-secondary);
+  }
+
+  .admin-text-button:hover {
+    color: var(--accent);
+  }
+
+  .admin-text-button:disabled {
+    cursor: wait;
+    color: var(--text-muted);
+  }
+
+  .admin-checklist {
+    @apply space-y-3 text-sm font-body;
+    color: var(--text-secondary);
+  }
+
+  .admin-checklist li {
+    @apply pl-4;
+    border-left: 2px solid var(--accent);
+  }
+}
+
+@layer utilities {
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.58s ease-out forwards;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-art-panel {
+    min-height: 340px;
+  }
+
+  .signal-card {
+    position: static;
+    width: calc(100% - 2rem);
+    margin-top: 0.75rem;
+  }
+
+  .hero-art-panel {
+    padding: 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
